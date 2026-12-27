@@ -134,4 +134,15 @@ if(focusId)say('Prices refreshed. Tap Ask Pip for the latest savings.');items=fr
 }catch{}}
 if(seq!==version)return;market=[];if(focusId)say('Live check unavailable. These are dated offers.');items=fallback();$('status').textContent='Clas Ohlson update unavailable. Showing retailer listings checked 27 Dec 2026 where still in date.';draw()}
 items=fallback();$('status').textContent='Retailer listings checked 27 Dec 2026 · Checking for updates…';draw();refresh();setInterval(refresh,900000);
+
+let watches=[];try{watches=JSON.parse(localStorage.getItem('beaconWatches')||'[]');if(!Array.isArray(watches))watches=[]}catch{}
+function persistWatches(){localStorage.setItem('beaconWatches',JSON.stringify(watches))}
+function watchMatches(w){return all.filter(x=>x.name.toLowerCase().includes(w.query.toLowerCase())&&(!w.max||x.price<=w.max))}
+function addWatch(){const q=$('watchQuery').value.trim(),m=$('watchMax').value;if(!q|| (m&&(!Number.isFinite(Number(m))||Number(m)<=0)))return;watches.push({query:q,max:Number(m)||0});persistWatches();render('MyRadar')}
+function removeWatch(i){watches.splice(i,1);persistWatches();render('MyRadar')}
+function safeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function watchPanel(){return '<h1>My Deal Radar</h1><p>Tell Pip what you want to buy.</p><div class="panel"><label>Product or model<input id="watchQuery" maxlength="120" placeholder="Airfryer or Samsung Galaxy" style="display:block;width:100%;padding:12px;margin:8px 0"></label><label>Maximum price (SEK, optional)<input id="watchMax" type="number" min="1" style="display:block;width:100%;padding:12px;margin:8px 0"></label><button class="action" onclick="addWatch()">Watch product</button></div>'+watches.map((w,i)=>'<section class="panel"><div class="row"><b>'+safeText(w.query)+'</b><button onclick="removeWatch('+i+')">Remove</button></div><p>'+(w.max?'Budget: '+kr(w.max):'Any price')+'</p>'+ (watchMatches(w).map(x=>'<button class="line" onclick="'+action('openView',x.id)+'">'+x.short+' · '+kr(x.price)+' →</button>').join('')||'<p>No matching monitored offer yet.</p>')+'</section>').join('')+'<p class="note">Saved on this device. Matches use the current monitored catalog only. Background push alerts and 12-month history are not connected yet.</p>'}
+const oldRender=render;render=function(view){if(view==='MyRadar'){$('title').textContent='My Deal Radar';$('body').innerHTML=watchPanel();if(!$('detail').open)$('detail').showModal();return}oldRender(view)};
+const oldDraw=draw;draw=function(){oldDraw();let b=document.createElement('button');b.textContent='My Radar';b.onclick=()=>openView('MyRadar');$('nav').appendChild(b)};
+draw();
 </script></html>
