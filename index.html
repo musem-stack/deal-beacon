@@ -9,7 +9,7 @@
 #guide.talking #mouth{animation:chat .32s infinite alternate;transform-origin:50px 56px}
 @keyframes chat{to{transform:scaleY(2.4)}}@keyframes floaty{50%{transform:translateY(-4px) rotate(4deg)}}@keyframes blink{0%,44%,49%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
 @media(prefers-reduced-motion:reduce){#guide svg,#guide #eyes,#guide.talking #mouth{animation:none}}
-</style><div class="app"><header><b>◉ Deal <em>Beacon</em></b><span class="loc">📍 Stockholm</span></header><section id="home"><input type="search" id="search" placeholder="Search products, stores or article numbers" aria-label="Search" oninput="draw()">
+.chips{gap:5px}.chips button{font-size:13px;padding:10px 9px}.deal .row b{text-align:right}.deal .row small{font-weight:400}</style><div class="app"><header><b>◉ Deal <em>Beacon</em></b><span class="loc">📍 Stockholm</span></header><section id="home"><input type="search" id="search" placeholder="Search products, stores or article numbers" aria-label="Search" oninput="draw()">
 <div class="hero"><small>STOCKHOLM &nbsp; / &nbsp; ONLINE OFFERS</small><h1>Price Drop Radar</h1><p id="count"></p></div>
 <aside id="guide" aria-label="Pip, your deal guide"><div class="row">
 <svg viewBox="0 0 100 102" width="79" aria-hidden="true">
@@ -24,12 +24,12 @@
 <g id="eyes" fill="#baffcc"><ellipse cx="36" cy="46" rx="5" ry="7"/><ellipse cx="64" cy="46" rx="5" ry="7"/></g>
 <path id="mouth" d="M45 55Q50 60 55 55" stroke="white" fill="none" stroke-width="3" stroke-linecap="round"/></svg>
 <div style="flex:1"><b>Pip · Deal guide</b><p id="reply" aria-live="polite">Hi, I’m Pip! My antennae are tingling. Want to see the biggest saving?</p></div></div>
-<button class="lead" onclick="best()">Biggest saving</button><button onclick="speakPip()" id="listen">Listen</button><button onclick="showShops()">Check another store</button>
-<div id="shops" hidden><label>Product<br><select id="which" onchange="explain(this.value,false)"></select></label><br><label>Search in Sweden<br><select id="where"><option value="">All stores</option><option>elgiganten.se</option><option>power.se</option><option>netonnet.se</option><option>elon.se</option><option>kjell.com</option><option>webhallen.com</option><option>inet.se</option><option>komplett.se</option><option>dustinhome.se</option><option>proshop.se</option><option>computersalg.se</option><option>coolshop.se</option><option>teknikmagasinet.se</option><option>teknikproffset.se</option><option>cdon.se</option><option>amazon.se</option><option>jula.se</option><option>biltema.se</option><option>rusta.com</option><option>bagarenochkocken.se</option><option>cervera.se</option><option>tretti.se</option><option>whiteaway.se</option><option>hemmy.se</option><option>bygghemma.se</option><option>bauhaus.se</option><option>coop.se</option><option>ica.se</option><option>rajala.se</option><option>scandinavianphoto.se</option><option>cyberphoto.se</option><option>fotokungen.com</option><option>kameradoktorn.se</option><option>fotomax.se</option><option>kitchentime.se</option><option>nordicnest.se</option><option>pricerunner.se</option><option>prisjakt.nu</option></select></label><button class="lead" onclick="externalSearch()">Search ↗</button><p class="note">Opens a web search. Check model, colour, stock and delivery before buying.</p></div></aside><div class="chips" id="cats"></div>
-<div class="row"><select aria-label="Sort" id="sort" onchange="draw()"><option value="pct">Biggest % drop</option><option value="save">Most kr saved</option><option value="low">Lowest price</option></select><button class="pick" onclick="refresh()">↻ Refresh</button></div>
+<button class="lead" onclick="best()">Top Clas saving</button><button onclick="speakPip()" id="listen">Listen</button><button onclick="showShops()">Search other stores</button>
+<div id="shops" hidden><label>Clas Ohlson product<br><select id="which" onchange="explain(this.value,false)"></select></label><br><label>Search in Sweden<br><select id="where"><option value="">All stores</option><option>elgiganten.se</option><option>power.se</option><option>netonnet.se</option><option>elon.se</option><option>kjell.com</option><option>webhallen.com</option><option>inet.se</option><option>komplett.se</option><option>dustinhome.se</option><option>proshop.se</option><option>computersalg.se</option><option>coolshop.se</option><option>teknikmagasinet.se</option><option>teknikproffset.se</option><option>cdon.se</option><option>amazon.se</option><option>jula.se</option><option>biltema.se</option><option>rusta.com</option><option>bagarenochkocken.se</option><option>cervera.se</option><option>tretti.se</option><option>whiteaway.se</option><option>hemmy.se</option><option>bygghemma.se</option><option>bauhaus.se</option><option>coop.se</option><option>ica.se</option><option>rajala.se</option><option>scandinavianphoto.se</option><option>cyberphoto.se</option><option>fotokungen.com</option><option>kameradoktorn.se</option><option>fotomax.se</option><option>kitchentime.se</option><option>nordicnest.se</option><option>pricerunner.se</option><option>prisjakt.nu</option></select></label><button class="lead" onclick="externalSearch()">Search ↗</button><p class="note">Opens a web search. Check model, colour, stock and delivery before buying.</p></div></aside><div class="chips" id="cats"></div>
+<div class="row"><select aria-label="Sort" id="sort" onchange="draw()"><option value="pct">Clas · Biggest % drop</option><option value="save">Clas · Most kr saved</option><option value="low">Clas · Lowest price</option></select><button class="pick" onclick="refresh()">↻ Refresh</button></div>
 <p class="note" role="status" id="status"></p><div id="summary"></div><div id="deals"></div>
 <p class="note">Savings use the retailer’s previous price. Check stock and final prices at the store.</p></section>
-<section id="stores" hidden><h2>Stores</h2><article class="deal"><h3>Clas Ohlson</h3><button class="pick" onclick="resetAll();tab('home')">Browse offers</button><br><a href="https://www.clasohlson.com/se/c/product/onSale">Retailer sale ↗</a></article><article class="deal">Elgiganten · Prices pending<br><a href="https://www.elgiganten.se/">Visit store ↗</a></article></section>
+<section id="stores" hidden><h2>Stores</h2><button class="pick" style="margin:5px" onclick="resetAll();document.getElementById('search').value=this.textContent;tab('home')">Inet</button><button class="pick" style="margin:5px" onclick="resetAll();document.getElementById('search').value=this.textContent;tab('home')">Webhallen</button><button class="pick" style="margin:5px" onclick="resetAll();document.getElementById('search').value=this.textContent;tab('home')">MacRent</button><button class="pick" style="margin:5px" onclick="resetAll();document.getElementById('search').value=this.textContent;tab('home')">ICA Sjöstaden</button><button class="pick" style="margin:5px" onclick="resetAll();document.getElementById('search').value=this.textContent;tab('home')">ICA Baronen</button><button class="pick" style="margin:5px" onclick="resetAll();document.getElementById('search').value=this.textContent;tab('home')">ICA Sergels Torg</button><article class="deal"><h3>Clas Ohlson</h3><button class="pick" onclick="resetAll();tab('home')">Browse offers</button><br><a href="https://www.clasohlson.com/se/c/product/onSale">Retailer sale ↗</a></article><article class="deal">Elgiganten · Prices pending<br><a href="https://www.elgiganten.se/">Visit store ↗</a></article></section>
 <section id="blocket" hidden><h2>Blocket</h2><article class="deal">Second-hand listings aren’t connected yet.<br><a href="https://www.blocket.se/">Browse Blocket ↗</a></article></section>
 <section id="saved" hidden><h2>Saved offers</h2><div id="list"></div></section></div>
 <nav class="nav"><button onclick="tab('home')" class="active">Radar</button><button onclick="tab('stores')" class="">Stores</button><button onclick="tab('blocket')" class="">Blocket</button><button onclick="tab('saved')" class="">Saved</button></nav>
@@ -60,7 +60,7 @@ function best(){
  const x=[...items].sort((a,b)=>diff(b)-diff(a))[0];
  if(!x)return say('No current offers to rank. Try Refresh.');
  focusId=x.id;$('which').value=x.id;
- say('Found a bright one! '+x.name+' is '+kr(x.price)+'. Save '+kr(diff(x))+' versus the previous Clas Ohlson price. Biggest saving across all '+items.length+' radar offers.');resetAll();$('sort').value='save';draw()
+ say('Found a bright one! '+x.name+' is '+kr(x.price)+'. Save '+kr(diff(x))+' versus the previous Clas Ohlson price. Biggest saving across '+items.length+' Clas Ohlson offers.');resetAll();$('sort').value='save';draw()
 }
 function showShops(){
  $('shops').hidden=!$('shops').hidden;
@@ -78,15 +78,38 @@ function speakPip(){
  let u=new SpeechSynthesisUtterance($('reply').textContent.replace(/ kr\b/g,' kronor').replace(/\u00a0/g,''));
  u.lang='en-GB';u.onstart=()=>$('guide').classList.add('talking');u.onend=u.onerror=()=>$('guide').classList.remove('talking');speechSynthesis.speak(u)
 }
+const destinations=["https://www.inet.se/produkt/6203339/apple-20w-usb-c-stromadapter","https://www.webhallen.com/se/product/383100","https://www.macrent.se/produkter/tillbehor/kablar-och-adaptrar/ipad-laddare-och-kablar/apple-20-w-usb-c-stromadapter-md3j4zm-a-mr15407/","https://www.ica.se/erbjudanden/ica-supermarket-sjostaden-1003754/?action=details&id=5004235537","https://www.ica.se/erbjudanden/ica-supermarket-baronen-stockholm-1004155/?action=details&id=5004235537","https://www.ica.se/erbjudanden/ica-nara-sergels-torg-1004329/"];
+const retailers=['Inet','Webhallen','MacRent','ICA Sjöstaden','ICA Baronen','ICA Sergels Torg'];
+const groceries={butter:['Arla butter · Smör','500 g',0.5,'kg'],cream:['Arla whipping cream · Vispgrädde','2 × 5 dl · Max 1 bundle per household',1,'L'],shrimp:['ICA shrimp · Stora räkor i lake','2 × 170 g · drained weight',0.34,'kg']};
+const groups={apple:['Apple 20 W USB-C adapter','MD3J4ZM/A · Item price before shipping'],...groceries};
+const snapshot=()=>today()==='2026-12-27'?[{apple:269},{apple:269},{apple:275},...Array(3).fill({butter:40,cream:50,shrimp:69})]:[];
+let market=snapshot(),marketTime='Listings reviewed 27 Dec 2026';
+function quotes(key){
+ return retailers.map((name,i)=>({name,i,p:market[i]?.[key]})).filter(x=>(key==='apple'?x.i<3:x.i>=3)&&Number.isFinite(x.p)&&x.p>0).sort((a,b)=>a.p-b.p)
+}
+function insight(key){
+ const a=quotes(key);if(!a.length)return 'No current prices verified.';
+ const leaders=a.filter(x=>x.p===a[0].p),gap=a.at(-1).p-a[0].p;
+ return a.length===1?'Only one listing verified.':gap===0?'Same price at all '+a.length+' locations checked.':leaders.map(x=>x.name).join(' & ')+' · '+kr(gap)+' less than '+a.at(-1).name+'.'
+}
+function comparison(key){
+ const [name,pack,size,unit]=groups[key],a=quotes(key);
+ return '<article class="deal"><small>'+(size?'FOOD · STOCKHOLM':'ELECTRONICS · EXACT MODEL')+'</small><h3>'+name+'</h3><div>'+pack+'</div>'+a.map(x=>'<div class="row"><a href="'+destinations[x.i]+'" target="_blank" rel="noopener">'+x.name+' ↗</a><b>'+kr(x.p)+(size?'<br><small>'+kr(x.p/size)+'/'+unit+'</small>':'')+'</b></div>').join('')+'<p class="save">'+insight(key)+'</p><div class="note">'+marketTime+' · '+(size?'Weekly listing. Confirm dates and terms in store.':'Check collection stock and delivery cost.')+'</div><button class="ask" onclick="guideMarket(\''+key+'\')">Ask Pip</button></article>'
+}
+function guideMarket(key){
+ const a=quotes(key);if(!a.length)return;
+ say(groups[key][0]+' · '+groups[key][1]+'. '+kr(a[0].p)+'. '+insight(key));
+ $('guide').scrollIntoView({block:'center'})
+}
 function draw(){
  $('which').innerHTML=items.map(x=>'<option value="'+x.id+'">'+x.name+'</option>').join('');
  if(items.some(a=>a.id===focusId))$('which').value=focusId;
 
-$('cats').innerHTML=['All','Home','Electronics'].map(c=>'<button class="'+(c===cat?'on':'')+'" onclick="cat=this.textContent;draw()">'+c+'</button>').join('');
-const q=$('search').value.toLowerCase().trim(), rows=items.filter(x=>(cat==='All'||cat===x.cat)&&('clas ohlson '+x.id+' '+x.name.toLowerCase()).includes(q));
+$('cats').innerHTML=['All','Food','Electronics','Home'].map(c=>'<button class="'+(c===cat?'on':'')+'" onclick="cat=this.textContent;draw()">'+c+'</button>').join('');
+const q=$('search').value.toLowerCase().trim(),keys=Object.keys(groups).filter(k=>(cat==='All'||cat===(k==='apple'?'Electronics':'Food'))&&quotes(k).length&&[...groups[k],...quotes(k).map(x=>x.name),k==='apple'?'electronics':'food'].join(' ').toLowerCase().includes(q)), rows=items.filter(x=>(cat==='All'||cat===x.cat)&&('clas ohlson '+x.id+' '+x.name.toLowerCase()).includes(q));
 rows.sort((a,b)=>$('sort').value==='low'?a.price-b.price:$('sort').value==='save'?diff(b)-diff(a):pct(b)-pct(a));
-$('count').textContent=rows.length+' offers'+(rows.length?' · Up to '+Math.max(...rows.map(pct))+'% off':'');
-$('deals').innerHTML=rows.map(card).join('')||(items.length?'<p>No matches. <button class="pick" onclick="resetAll()">Clear filters</button></p>':'<p>No current offers verified. <a href="https://www.clasohlson.com/se/c/product/onSale">Check retailer sale ↗</a></p>');
+$('count').textContent=(rows.length+keys.length)+' products'+(rows.length?' · Up to '+Math.max(...rows.map(pct))+'% off':'');
+$('deals').innerHTML=keys.map(comparison).join('')+(rows.length?'<h2>Clas Ohlson price drops</h2>':'')+rows.map(card).join('')||(items.length?'<p>No matches. <button class="pick" onclick="resetAll()">Clear filters</button></p>':'<p>No current offers verified. <a href="https://www.clasohlson.com/se/c/product/onSale">Check retailer sale ↗</a></p>');
 $('list').innerHTML=items.filter(x=>saved.includes(x.id)).map(card).join('')||'<p>Tap Save on a current offer to keep it here.</p>';
 let selected=items.filter(x=>picks.includes(x.id));picks=selected.map(x=>x.id);
 $('summary').innerHTML=picks.length?'<b>'+(picks.length===1?'Select one more product':'Product comparison')+'</b>'+selected.map(x=>'<p>'+x.name+'<br><b>'+kr(x.price)+'</b> · Save '+kr(diff(x))+'</p>').join('')+'<button class="pick" onclick="picks=[];draw()">Clear comparison</button>':'';
@@ -101,9 +124,12 @@ for(let [id,name,,,cat] of catalog){
 let x=data.deals.find(a=>a.id===id||a.url===base+id);
 if(!x||!Number.isFinite(x.price)||!Number.isFinite(x.old)||!(x.old>x.price&&x.price>0)||!/^\d{4}-\d{2}-\d{2}$/.test(x.expires)||x.expires<today()||!(Math.abs(Date.now()-Date.parse(x.verified_at))<6*3600000))continue;
 fresh.push({...x,id,name,cat})}
+const recent=Math.abs(Date.now()-Date.parse(data.checked_at))<6*3600000;
+if(seq!==version)return;
+if(recent&&Array.isArray(data.market)&&data.market.length===6){market=data.market;marketTime='Checked '+new Date(data.checked_at).toLocaleString('sv-SE',{timeZone:'Europe/Stockholm'});draw()}
 if(!fresh.length)continue;if(seq!==version)return;
-if(focusId)say('Prices refreshed. Tap Ask Pip for the latest savings.');items=fresh;$('status').textContent='Automatic check · '+new Date(fresh[0].verified_at).toLocaleString('sv-SE',{timeZone:'Europe/Stockholm'})+' Stockholm';draw();return
+if(focusId)say('Prices refreshed. Tap Ask Pip for the latest savings.');items=fresh;$('status').textContent='Clas Ohlson check · '+new Date(fresh[0].verified_at).toLocaleString('sv-SE',{timeZone:'Europe/Stockholm'})+' Stockholm';draw();return
 }catch{}}
-if(seq!==version)return;if(focusId)say('Live check unavailable. These are dated offers.');items=fallback();$('status').textContent='Automatic update unavailable. Showing retailer listings checked 27 Dec 2026 where still in date.';draw()}
+if(seq!==version)return;if(focusId)say('Live check unavailable. These are dated offers.');items=fallback();$('status').textContent='Clas Ohlson update unavailable. Showing retailer listings checked 27 Dec 2026 where still in date.';draw()}
 items=fallback();$('status').textContent='Retailer listings checked 27 Dec 2026 · Checking for updates…';draw();refresh();setInterval(refresh,900000);
 </script></html>
