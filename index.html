@@ -83,18 +83,18 @@ const retailers=['Inet','Webhallen','MacRent','ICA Sjöstaden','ICA Baronen','IC
 const groceries={butter:['Arla butter · Smör','500 g',0.5,'kg'],cream:['Arla whipping cream · Vispgrädde','2 × 5 dl · Max 1 bundle per household',1,'L'],shrimp:['ICA shrimp · Stora räkor i lake','2 × 170 g · drained weight',0.34,'kg']};
 const groups={apple:['Apple 20 W USB-C adapter','MD3J4ZM/A · Item price before shipping'],...groceries};
 const snapshot=()=>today()==='2026-12-27'?[{apple:269},{apple:269},{apple:275},...Array(3).fill({butter:40,cream:50,shrimp:69})]:[];
-let market=snapshot(),marketTime='Listings reviewed 27 Dec 2026';
+let market=[],marketTime='Listings reviewed 27 Dec 2026';
 function quotes(key){
- return retailers.map((name,i)=>({name,i,p:market[i]?.[key]})).filter(x=>(key==='apple'?x.i<3:x.i>=3)&&Number.isFinite(x.p)&&x.p>0).sort((a,b)=>a.p-b.p)
+ return retailers.map((name,i)=>({name,i,p:market[i]?.[key]??snapshot()[i]?.[key],manual:!market[i]?.[key]})).filter(x=>(key==='apple'?x.i<3:x.i>=3)&&Number.isFinite(x.p)&&x.p>0).sort((a,b)=>a.p-b.p)
 }
 function insight(key){
  const a=quotes(key);if(!a.length)return 'No current prices verified.';
  const leaders=a.filter(x=>x.p===a[0].p),gap=a.at(-1).p-a[0].p;
- return a.length===1?'Only one listing verified.':gap===0?'Same price at all '+a.length+' locations checked.':leaders.map(x=>x.name).join(' & ')+' · '+kr(gap)+' less than '+a.at(-1).name+'.'
+ return a.length===1?'Only one listing verified.':gap===0?'Same price at all '+a.length+' locations checked.':leaders.map(x=>x.name).join(' & ')+' · '+kr(gap)+' below the listed price at '+a.at(-1).name+'.'
 }
 function comparison(key){
  const [name,pack,size,unit]=groups[key],a=quotes(key);
- return '<article class="deal"><small>'+(size?'FOOD · STOCKHOLM':'ELECTRONICS · EXACT MODEL')+'</small><h3>'+name+'</h3><div>'+pack+'</div>'+a.map(x=>'<div class="row"><a href="'+destinations[x.i]+'" target="_blank" rel="noopener">'+x.name+' ↗</a><b>'+kr(x.p)+(size?'<br><small>'+kr(x.p/size)+'/'+unit+'</small>':'')+'</b></div>').join('')+'<p class="save">'+insight(key)+'</p><div class="note">'+marketTime+' · '+(size?'Weekly listing. Confirm dates and terms in store.':'Check collection stock and delivery cost.')+'</div><button class="ask" onclick="guideMarket(\''+key+'\')">Ask Pip</button></article>'
+ return '<article class="deal"><small>'+(size?'FOOD · STOCKHOLM':'ELECTRONICS · EXACT MODEL')+'</small><h3>'+name+'</h3><div>'+pack+'</div>'+a.map(x=>'<div class="row"><a href="'+destinations[x.i]+'" target="_blank" rel="noopener">'+x.name+' ↗</a><b>'+kr(x.p)+(x.manual?'<br><small>Listing · 27 Dec</small>':'<br><small>Auto</small>')+(size?'<br><small>'+kr(x.p/size)+'/'+unit+'</small>':'')+'</b></div>').join('')+'<p class="save">'+insight(key)+'</p><div class="note">'+(a.some(x=>!x.manual)?marketTime+' · ':'')+'Listing prices may have changed. '+(size?'Weekly listing. Confirm dates and terms in store.':'Check collection stock and delivery cost.')+'</div><button class="ask" onclick="guideMarket(\''+key+'\')">Ask Pip</button></article>'
 }
 function guideMarket(key){
  const a=quotes(key);if(!a.length)return;
@@ -130,6 +130,6 @@ if(recent&&Array.isArray(data.market)&&data.market.length===6){market=data.marke
 if(!fresh.length)continue;if(seq!==version)return;
 if(focusId)say('Prices refreshed. Tap Ask Pip for the latest savings.');items=fresh;$('status').textContent='Clas Ohlson check · '+new Date(fresh[0].verified_at).toLocaleString('sv-SE',{timeZone:'Europe/Stockholm'})+' Stockholm';draw();return
 }catch{}}
-if(seq!==version)return;if(focusId)say('Live check unavailable. These are dated offers.');items=fallback();$('status').textContent='Clas Ohlson update unavailable. Showing retailer listings checked 27 Dec 2026 where still in date.';draw()}
+if(seq!==version)return;market=[];if(focusId)say('Live check unavailable. These are dated offers.');items=fallback();$('status').textContent='Clas Ohlson update unavailable. Showing retailer listings checked 27 Dec 2026 where still in date.';draw()}
 items=fallback();$('status').textContent='Retailer listings checked 27 Dec 2026 · Checking for updates…';draw();refresh();setInterval(refresh,900000);
 </script></html>
