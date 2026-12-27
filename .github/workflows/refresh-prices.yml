@@ -1,6 +1,7 @@
 name: Refresh verified retailer prices
 on:
   push:
+    branches: [main]
     paths:
       - 'scripts/collect.py'
       - '.github/workflows/refresh-prices.yml'
@@ -26,5 +27,6 @@ jobs:
           git add data/deals.json
           if ! git diff --cached --quiet; then
             git commit -m "Refresh verified retailer offers"
+            git pull --rebase origin "$GITHUB_REF_NAME"
             git push
           fi
