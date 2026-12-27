@@ -1,5 +1,9 @@
 name: Refresh verified retailer prices
 on:
+  push:
+    paths:
+      - 'scripts/collect.py'
+      - '.github/workflows/refresh-prices.yml'
   schedule:
     - cron: '17 */3 * * *'
   workflow_dispatch:
