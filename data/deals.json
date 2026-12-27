@@ -1,0 +1,60 @@
+{
+  "checked_at": "2026-12-27T14:21:42.386243+01:00",
+  "deals": [
+    {
+      "id": "44-5359",
+      "name": "Airfryer XL 5.8 L ceramic",
+      "cat": "Home",
+      "store": "Clas Ohlson",
+      "url": "https://www.clasohlson.com/se/p/44-5359",
+      "price": 499.0,
+      "old": 899.0,
+      "expires": "2027-01-04",
+      "verified_at": "2026-12-27T14:21:42.386243+01:00"
+    },
+    {
+      "id": "36-9355-1",
+      "name": "Northlight illuminated mirror 45 \u00d7 60 cm",
+      "cat": "Home",
+      "store": "Clas Ohlson",
+      "url": "https://www.clasohlson.com/se/p/36-9355-1",
+      "price": 499.0,
+      "old": 999.0,
+      "expires": "2027-01-04",
+      "verified_at": "2026-12-27T14:21:42.386243+01:00"
+    },
+    {
+      "id": "39-3135",
+      "name": "Kodak Pixpro X55 camera",
+      "cat": "Electronics",
+      "store": "Clas Ohlson",
+      "url": "https://www.clasohlson.com/se/p/39-3135",
+      "price": 1499.0,
+      "old": 1799.0,
+      "expires": "2027-01-04",
+      "verified_at": "2026-12-27T14:21:42.386243+01:00"
+    },
+    {
+      "id": "44-9427",
+      "name": "Philips Sonicare 4100 toothbrush",
+      "cat": "Electronics",
+      "store": "Clas Ohlson",
+      "url": "https://www.clasohlson.com/se/p/44-9427",
+      "price": 499.0,
+      "old": 799.0,
+      "expires": "2027-01-04",
+      "verified_at": "2026-12-27T14:21:42.386243+01:00"
+    },
+    {
+      "id": "44-9857",
+      "name": "Oral-B iO 2 toothbrush",
+      "cat": "Electronics",
+      "store": "Clas Ohlson",
+      "url": "https://www.clasohlson.com/se/p/44-9857",
+      "price": 499.0,
+      "old": 649.0,
+      "expires": "2027-01-04",
+      "verified_at": "2026-12-27T14:21:42.386243+01:00"
+    }
+  ]
+}
