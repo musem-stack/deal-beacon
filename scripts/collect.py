@@ -16,7 +16,7 @@ def offers(obj):
   for v in obj.values():
    if isinstance(v,(dict,list)):yield from offers(v)
 def price_from_page(page):
- for raw in re.findall(r'<script[^>]*type=["\']application/ld\\+json["\'][^>]*>(.*?)</script>',page,re.I|re.S):
+ for raw in re.findall(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',page,re.I|re.S):
   try:
    for offer in offers(json.loads(html.unescape(raw))):
     v=offer.get("price") or (offer.get("priceSpecification") or {}).get("price")
@@ -34,5 +34,5 @@ for store,url,name in URLS:
   out.append({"store":store,"name":name,"price":price,"url":url,"verified_at":now,"source":"retailer structured product offer"})
  except Exception as e:print(store+": "+str(e))
 Path("data").mkdir(exist_ok=True)
-Path("data/deals.json").write_text(json.dumps({"checked_at":now,"deals":out},ensure_ascii=False,indent=2)+"\\n")
+Path("data/deals.json").write_text(json.dumps({"checked_at":now,"deals":out},ensure_ascii=False,indent=2)+"\n")
 print("Verified:",len(out))
