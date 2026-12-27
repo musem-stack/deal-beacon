@@ -1,83 +1,26 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deal Beacon V1</title><style>*{box-sizing:border-box}body{margin:0;background:#e6f4ec;font-family:system-ui;color:#123c2d}.app{max-width:500px;margin:auto;min-height:100vh;background:#fbfffc;padding:22px 18px 100px}header{display:flex;justify-content:space-between;align-items:center}header b{font-size:24px}header em{color:#0e9968;font-style:normal}.loc{font-size:12px;background:#e4f6ec;padding:9px;border-radius:20px}input{width:100%;padding:15px;border:1px solid #d8e9df;border-radius:14px;margin:22px 0;font-size:15px}.hero{background:linear-gradient(120deg,#073d32,#19a478);color:white;padding:26px;border-radius:24px}.hero h1{font-size:29px;margin:8px 0}.hero p{font-size:13px;line-height:1.5}.chips{display:flex;gap:8px;overflow:auto;margin:20px 0}.chips button{border:0;background:#e7f5ec;border-radius:20px;padding:10px;white-space:nowrap}.chips button.on{background:#075c43;color:white}h2{font-size:20px}.deal{border:1px solid #e1eee5;background:white;border-radius:18px;padding:18px;margin:12px 0}.deal small{color:#527969}.deal h3{margin:9px 0}.price{font-size:25px;font-weight:800}.old{text-decoration:line-through;color:#87978c}.save{display:inline-block;background:#dff8e6;color:#087449;border-radius:8px;padding:5px 9px;font-weight:700;font-size:13px;margin-top:8px}.deal a{display:inline-block;background:#075c43;color:white;padding:10px 14px;border-radius:11px;text-decoration:none;margin-top:12px}.note{font-size:12px;color:#617b6c;line-height:1.5}.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);max-width:500px;width:100%;background:#063f32;display:flex;justify-content:space-around;padding:13px 0}.nav button{border:0;background:none;color:white;padding:10px;font-size:13px}.nav button.active{background:#198764;border-radius:10px}.hidden{display:none}.placeholder{background:#e8f7ee;padding:24px;border-radius:20px;line-height:1.7}button,select{cursor:pointer;font:inherit;color:inherit}button:disabled{opacity:.55}.chips button,select,.pick{padding:10px 12px;font-size:14px;border:0;border-radius:20px;background:#def4ea}.pick{margin-left:6px}.hero{background:repeating-radial-gradient(circle at 92% 20%,transparent 0 23px,#ffffff14 24px 25px),linear-gradient(115deg,#073d32,#008461);padding:20px}.hero h1{font-size:26px}.hero p{margin-bottom:0}.row{display:flex;align-items:center;justify-content:space-between;gap:6px}.nav button{padding:10px 6px}.note{color:#405f53}.deal{box-shadow:0 6px 24px #063f3208}.deal a{font-size:14px}.chips{margin:12px 0}.price{color:#05664b}input{font-size:16px;margin:17px 0}.app{padding-inline:15px}.loc{white-space:nowrap}header b{font-size:21px}#summary{background:#e5f8ee;border-radius:16px;padding:13px;font-size:14px}#summary:empty{display:none}summary{cursor:pointer;padding-top:12px}a{color:#075c43}
-#guide{background:linear-gradient(130deg,#e1f9ee,#f4fbdf);padding:14px;border:1px solid #bde8cf;border-radius:22px;margin-top:12px}
-#guide p{font-size:14px;line-height:1.45;margin:4px 0}
-#guide button,.ask{font-size:13px;border:none;border-radius:18px;padding:10px 12px;color:#0b503b;background:white;margin:5px 4px 0 0}
-#guide .lead,.ask{background:#08634b;color:white}
-#guide select{max-width:100%;margin-top:7px;background:white}
-#guide svg{flex:none;animation:floaty 3s ease-in-out infinite}
-#eyes{transform-origin:50px 47px;animation:blink 4s infinite}
-#guide.talking #mouth{animation:chat .32s infinite alternate;transform-origin:50px 56px}
-@keyframes chat{to{transform:scaleY(2.4)}}@keyframes floaty{50%{transform:translateY(-4px) rotate(4deg)}}@keyframes blink{0%,44%,49%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
-@media(prefers-reduced-motion:reduce){#guide svg,#guide #eyes,#guide.talking #mouth{animation:none}}
-.chips{gap:5px}.chips button{font-size:13px;padding:10px 9px}.deal .row b{text-align:right}.deal .row small{font-weight:400}</style><div class="app"><header><b>◉ Deal <em>Beacon</em></b><span class="loc">📍 Stockholm</span></header><section id="home"><input type="search" id="search" placeholder="Search products, stores or article numbers" aria-label="Search" oninput="draw()">
-<div class="hero"><small>STOCKHOLM &nbsp; / &nbsp; ONLINE OFFERS</small><h1>Price Drop Radar</h1><p id="count"></p></div>
-<aside id="guide" aria-label="Pip, your deal guide"><div class="row">
-<svg viewBox="0 0 100 102" width="79" aria-hidden="true">
-<defs><linearGradient id="mint" x2="0.4" y2="1"><stop stop-color="#bfffdc"/><stop offset="1" stop-color="#14ba8a"/></linearGradient></defs>
-<ellipse cx="50" cy="94" rx="23" ry="4" fill="#115849" opacity=".12"/>
-<path d="M37 33Q31 12 20 12M62 33Q69 12 79 12" stroke="#085b49" stroke-width="4" fill="none"/>
-<g fill="#ffce54" stroke="#075744" stroke-width="2"><circle cx="20" cy="12" r="6"/><circle cx="79" cy="12" r="6"/></g>
-<path d="M40 69Q-3 43 7 74Q16 90 40 77M60 69Q103 43 93 74Q84 90 60 77" fill="#fff" stroke="#69cdb1" stroke-width="2"/>
-<ellipse cx="50" cy="74" rx="18" ry="16" fill="#ffe563" stroke="#085b49" stroke-width="3"/>
-<rect x="13" y="22" width="74" height="49" rx="23" fill="url(#mint)" stroke="#075744" stroke-width="3"/>
-<rect x="20" y="30" width="60" height="35" rx="17" fill="#062f30"/>
-<g id="eyes" fill="#baffcc"><ellipse cx="36" cy="46" rx="5" ry="7"/><ellipse cx="64" cy="46" rx="5" ry="7"/></g>
-<path id="mouth" d="M45 55Q50 60 55 55" stroke="white" fill="none" stroke-width="3" stroke-linecap="round"/></svg>
-<div style="flex:1"><b>Pip · Deal guide</b><p id="reply" aria-live="polite">Hi, I’m Pip! My antennae are tingling. Want to see the biggest saving?</p></div></div>
-<button class="lead" onclick="best()">Top Clas saving</button><button onclick="speakPip()" id="listen">Listen</button><button onclick="showShops()">Search other stores</button>
-<div id="shops" hidden><label>Clas Ohlson product<br><select id="which" onchange="explain(this.value,false)"></select></label><br><label>Search in Sweden<br><select id="where"><option value="">All stores</option><option>elgiganten.se</option><option>power.se</option><option>netonnet.se</option><option>elon.se</option><option>kjell.com</option><option>webhallen.com</option><option>inet.se</option><option>komplett.se</option><option>dustinhome.se</option><option>proshop.se</option><option>computersalg.se</option><option>coolshop.se</option><option>teknikmagasinet.se</option><option>teknikproffset.se</option><option>cdon.se</option><option>amazon.se</option><option>jula.se</option><option>biltema.se</option><option>rusta.com</option><option>bagarenochkocken.se</option><option>cervera.se</option><option>tretti.se</option><option>whiteaway.se</option><option>hemmy.se</option><option>bygghemma.se</option><option>bauhaus.se</option><option>coop.se</option><option>ica.se</option><option>rajala.se</option><option>scandinavianphoto.se</option><option>cyberphoto.se</option><option>fotokungen.com</option><option>kameradoktorn.se</option><option>fotomax.se</option><option>kitchentime.se</option><option>nordicnest.se</option><option>pricerunner.se</option><option>prisjakt.nu</option></select></label><button class="lead" onclick="externalSearch()">Search ↗</button><p class="note">Opens a web search. Check model, colour, stock and delivery before buying.</p></div></aside><div class="chips" id="cats"></div>
-<div class="row"><select aria-label="Sort" id="sort" onchange="draw()"><option value="pct">Clas · Biggest % drop</option><option value="save">Clas · Most kr saved</option><option value="low">Clas · Lowest price</option></select><button class="pick" onclick="refresh()">↻ Refresh</button></div>
-<p class="note" role="status" id="status"></p><div id="summary"></div><div id="deals"></div>
-<p class="note">Savings use the retailer’s previous price. Check stock and final prices at the store.</p></section>
-<section id="stores" hidden><h2>Stores</h2><button class="pick" style="margin:5px" onclick="resetAll();document.getElementById('search').value=this.textContent;tab('home')">Inet</button><button class="pick" style="margin:5px" onclick="resetAll();document.getElementById('search').value=this.textContent;tab('home')">Webhallen</button><button class="pick" style="margin:5px" onclick="resetAll();document.getElementById('search').value=this.textContent;tab('home')">MacRent</button><button class="pick" style="margin:5px" onclick="resetAll();document.getElementById('search').value=this.textContent;tab('home')">ICA Sjöstaden</button><button class="pick" style="margin:5px" onclick="resetAll();document.getElementById('search').value=this.textContent;tab('home')">ICA Baronen</button><button class="pick" style="margin:5px" onclick="resetAll();document.getElementById('search').value=this.textContent;tab('home')">ICA Sergels Torg</button><article class="deal"><h3>Clas Ohlson</h3><button class="pick" onclick="resetAll();tab('home')">Browse offers</button><br><a href="https://www.clasohlson.com/se/c/product/onSale">Retailer sale ↗</a></article><article class="deal">Elgiganten · Prices pending<br><a href="https://www.elgiganten.se/">Visit store ↗</a></article></section>
-<section id="blocket" hidden><h2>Blocket</h2><article class="deal">Second-hand listings aren’t connected yet.<br><a href="https://www.blocket.se/">Browse Blocket ↗</a></article></section>
-<section id="saved" hidden><h2>Saved offers</h2><div id="list"></div></section></div>
-<nav class="nav"><button onclick="tab('home')" class="active">Radar</button><button onclick="tab('stores')" class="">Stores</button><button onclick="tab('blocket')" class="">Blocket</button><button onclick="tab('saved')" class="">Saved</button></nav>
-<script>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Deal Beacon · Stockholm</title>
+<link rel="stylesheet" href="products.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf5f2;color:#102f29;font:15px system-ui,sans-serif;--g:#00634e;--m:#e6f8ef}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer;border:none;background:none;padding:0}button:active{transform:scale(.97)}svg{vertical-align:middle}main,.screen{max-width:640px;margin:auto;background:#fafcfb;padding:18px 16px 110px;min-height:100dvh}.row,header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-weight:780;font-size:21px;letter-spacing:-.9px}em{color:#008766;font-style:normal}.round,.circle{display:grid;place-items:center;width:42px;height:42px;background:white;border-radius:50%;box-shadow:0 2px 9px #0738280e;border:1px solid #e8efeb}header small{font-size:12px;letter-spacing:0;font-weight:550;margin-left:auto}
+.find{margin:15px 0;background:white;display:flex;gap:10px;align-items:center;border:1px solid #dde9e3;border-radius:30px;padding:0 15px;height:46px}.find input{border:0;outline:none;width:100%;min-width:0;background:none;font-size:16px}.find:focus-within{border-color:var(--g)}
+.art{display:block;aspect-ratio:1;background-size:300% 300%;background-repeat:no-repeat;mix-blend-mode:multiply;margin:auto;width:100%}
+.hero{display:block;text-align:left;width:100%;background:radial-gradient(circle at 79% 45%,#fff9d8,transparent 34%),linear-gradient(117deg,#a4f3cd,#eaffee);padding:19px;border-radius:23px;position:relative;overflow:hidden;isolation:isolate}.hero .art{position:absolute;width:52%;right:-2%;top:50%;transform:translateY(-50%)}
+.hero strong{display:block;font-size:clamp(23px,6.6vw,32px);letter-spacing:-1px;margin:6px 0 2px}.hero b{font-size:18px}.hero s{font-size:13px}.hero span,.pill,.action{display:inline-block;background:var(--g);color:white;padding:10px 15px;border-radius:22px;font-size:13px;font-weight:650}.hero span{display:table;margin-top:12px}.hero small{font-size:11px;font-weight:800;letter-spacing:1px;color:#07563e}
+#cats{display:flex;justify-content:space-around;gap:4px;margin:18px 0}#cats button{font-size:12px;font-weight:550}.circle{margin:0 auto 6px;width:48px;height:48px}.on .circle,.on .pill{background:var(--g);color:white}
+h2{font-size:20px;letter-spacing:-.6px;margin:8px 0 14px}#sort{font-size:12px;max-width:40%;margin-bottom:5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{background:white;border-radius:19px;position:relative;box-shadow:0 3px 14px #133e2d09;border:1px solid #e9efec;overflow:hidden}.product{display:block;text-align:left;width:100%;padding:12px 11px 5px}.product .art{width:95%;margin:12px auto 4px}.badge{position:absolute;left:8px;top:10px;font-size:11px;padding:4px 8px;border-radius:10px;background:var(--m);color:var(--g);font-weight:720}.heart{position:absolute;right:4px;top:4px;background:#ffffffed;border-radius:50%;width:35px;height:35px;color:var(--g)}.tile strong{display:block;font-size:14px;letter-spacing:-.3px}.tile small,small,.muted{color:#556e67;font-size:12px}.tile small{display:block;margin:4px 0}.money{font-size:18px;font-weight:780;color:var(--g)}s{font-size:12px;font-weight:400;color:#657c73}.pick{margin:3px 10px 9px;padding:6px 0;font-size:12px;color:var(--g);font-weight:600}.chosen{outline:2px solid #00a371}nav,#bar{position:fixed;bottom:0;left:50%;width:100%;max-width:640px;transform:translateX(-50%);background:#073e34;color:white;padding:10px 10px calc(10px + env(safe-area-inset-bottom));z-index:3;border-radius:20px 20px 0 0}nav button{flex:1;font-size:11px;padding:5px;border-radius:15px}nav button svg{display:block;margin:0 auto 3px}nav .on{background:#16775f}#bar{bottom:calc(77px + env(safe-area-inset-bottom));background:#d7f8e9;color:#064533;border-radius:16px;padding:10px 14px}#bar:empty{display:none}
+dialog{border:none;margin:0;padding:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:#edf5f2;color:inherit}body:has(dialog[open]){overflow:hidden}.screen{padding-bottom:40px}.screen header{position:sticky;top:0;background:#fafcfb;z-index:2;padding:8px 0;font-size:17px}.big{width:min(66%,255px)}h1{font-size:24px;letter-spacing:-.7px;margin:12px 0 3px}.line{background:white;padding:15px 12px;border-radius:16px;margin:9px 0;text-decoration:none;color:inherit;width:100%;text-align:left}.line small{display:block;margin-top:5px}.line b{white-space:nowrap;color:var(--g)}.note{font-size:12px;line-height:1.55;color:#58766b}.panel{background:var(--m);padding:14px;border-radius:16px;margin:16px 0}.panel p{line-height:1.45;margin:8px 0}.panel button,.screen select{margin:4px;padding:9px 12px;border-radius:16px;background:white;font-size:14px;max-width:95%}.screen .panel svg{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}@media(prefers-reduced-motion:reduce){.screen .panel svg{animation:none}}.side{min-width:0;overflow-wrap:anywhere}.side .line{display:block;font-size:13px}.side b{display:block;margin-top:6px}.side h2{font-size:16px}.empty{grid-column:1/-1;text-align:center;padding:30px 0}
+</style><main><header><span id="brand"></span><small>Stockholm</small><button class="round" id="pip" aria-label="Ask Pip" onclick="openView('pip')"></button></header>
+<div class="find"><span id="glass"></span><input id="search" type="search" placeholder="Search products or stores" aria-label="Search" oninput="draw()"><button id="refresh" aria-label="Refresh prices" onclick="refresh()"></button></div>
+<div id="featured"></div><div id="cats"></div><div class="row"><h2 id="heading">Price Drop Radar</h2><select id="sort" aria-label="Sort products" onchange="draw()"><option value="pct">Top deals</option><option value="save">Biggest saving</option><option value="low">Lowest price</option></select></div>
+<div class="grid" id="deals"></div><p class="note">Product illustrations · Check the retailer for the exact item.</p><div id="status" hidden></div></main><div id="bar" class="row"></div><nav id="nav"></nav><dialog id="detail"><div class="screen"><header><button class="round" onclick="history.back()" aria-label="Back">←</button><span id="title"></span><button class="round" aria-label="Close" onclick="closeAll()">×</button></header><div id="body"></div></div></dialog><div hidden><span id="which"></span></div><script>
+
 const $=id=>document.getElementById(id),catalog=[["44-5359","Airfryer XL 5.8 L ceramic",899,499,"Home"],["36-9355-1","Northlight illuminated mirror 45 × 60 cm",999,499,"Home"],["39-3135","Kodak Pixpro X55 camera",1799,1499,"Electronics"],["44-9427","Philips Sonicare 4100 toothbrush",799,499,"Electronics"],["44-9857","Oral-B iO 2 toothbrush",649,499,"Electronics"]], base='https://www.clasohlson.com/se/p/';
 let cat='All', picks=[],saved=[],items=[],seq=0;
 try{saved=JSON.parse(localStorage.beacon||'[]');if(!Array.isArray(saved))saved=[]}catch{}
 const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Stockholm'});
 const kr=n=>n.toLocaleString('sv-SE',{maximumFractionDigits:2})+' kr',diff=x=>Math.round((x.old-x.price)*100)/100,pct=x=>Math.round(100*diff(x)/x.old);
 function fallback(){return today()>'2027-01-04'?[]:catalog.map(([id,name,old,price,cat])=>({id,name,old,price,cat,expires:'2027-01-04'}))}
-function tab(t){['home','stores','blocket','saved'].forEach((id,i)=>{$(id).hidden=id!==t;document.querySelectorAll('nav button')[i].classList.toggle('active',id===t)});draw();scrollTo(0,0)}
-function resetAll(){cat='All';$('search').value='';draw()}
-function toggle(a,id){if(a.includes(id))a.splice(a.indexOf(id),1);else a.push(id);try{localStorage.beacon=JSON.stringify(saved)}catch{}draw()}
-function card(x){return '<article class="deal"><div class="row"><small>Clas Ohlson · '+x.id+'</small><button class="pick" onclick="toggle(saved,\''+x.id+'\')">'+(saved.includes(x.id)?'♥ Saved':'♡ Save')+'</button></div><h3>'+x.name+'</h3><span class="price">'+kr(x.price)+'</span> <s class="old">'+kr(x.old)+'</s><br><span class="save">Save '+kr(diff(x))+' · '+pct(x)+'%</span><br><button class="ask" onclick="explain(\''+x.id+'\',true)">Ask Pip about this deal</button><details><summary>Offer details</summary><p>Advertised through '+x.expires+' · '+x.cat+'</p></details><a target="_blank" rel="noopener" href="'+base+x.id+'">View product ↗</a><button class="pick" onclick="toggle(picks,\''+x.id+'\')" '+(picks.length===2&&!picks.includes(x.id)?'disabled':'')+'>'+(picks.includes(x.id)?'Remove':'Compare')+'</button></article>'}
-
-let focusId='';
-function say(msg){
- if(typeof speechSynthesis!=='undefined')speechSynthesis.cancel();
- $('guide').classList.remove('talking');$('reply').textContent=msg
-}
-function explain(id,move){
- const x=items.find(a=>a.id===id);if(!x)return;
- focusId=id;$('which').value=id;
- say(x.name+' costs '+kr(x.price)+' at Clas Ohlson. That’s '+kr(diff(x))+' below its previous price. '+(id==='44-5359'?'I checked 38 other sites for model ID3801A on 27 Dec. No second price confirmed.':'I don’t have a second verified price for this exact version yet.')+' Want to check another store?');
- if(move)$('guide').scrollIntoView({block:'center'})
-}
-function best(){
- const x=[...items].sort((a,b)=>diff(b)-diff(a))[0];
- if(!x)return say('No current offers to rank. Try Refresh.');
- focusId=x.id;$('which').value=x.id;
- say('Found a bright one! '+x.name+' is '+kr(x.price)+'. Save '+kr(diff(x))+' versus the previous Clas Ohlson price. Biggest saving across '+items.length+' Clas Ohlson offers.');resetAll();$('sort').value='save';draw()
-}
-function showShops(){
- $('shops').hidden=!$('shops').hidden;
- if(!$('shops').hidden)explain($('which').value,false)
-}
-function externalSearch(){
- const x=items.find(a=>a.id===$('which').value);if(!x)return;
- const d=$('where').value;
- const q=({'44-5359':'"ID3801A" airfryer svart','39-3135':'"Kodak Pixpro X55" svart','44-9427':'Philips Sonicare 4100 svart','44-9857':'Oral-B iO 2 grön','36-9355-1':'Northlight sminkspegel 45x60 svart'})[x.id];
- window.open('https://www.google.se/search?q='+encodeURIComponent((d?'site:'+d+' ':'')+q+' pris Sverige'),'_blank','noopener')
-}
-function speakPip(){
- if(typeof speechSynthesis==='undefined'||typeof SpeechSynthesisUtterance==='undefined'){$('listen').textContent='Audio unavailable';return}
- if(speechSynthesis.speaking){speechSynthesis.cancel();$('guide').classList.remove('talking');return}
- let u=new SpeechSynthesisUtterance($('reply').textContent.replace(/ kr\b/g,' kronor').replace(/\u00a0/g,''));
- u.lang='en-GB';u.onstart=()=>$('guide').classList.add('talking');u.onend=u.onerror=()=>$('guide').classList.remove('talking');speechSynthesis.speak(u)
-}
 const destinations=["https://www.inet.se/produkt/6203339/apple-20w-usb-c-stromadapter","https://www.webhallen.com/se/product/383100","https://www.macrent.se/produkter/tillbehor/kablar-och-adaptrar/ipad-laddare-och-kablar/apple-20-w-usb-c-stromadapter-md3j4zm-a-mr15407/","https://www.ica.se/erbjudanden/ica-supermarket-sjostaden-1003754/?action=details&id=5004235537","https://www.ica.se/erbjudanden/ica-supermarket-baronen-stockholm-1004155/?action=details&id=5004235537","https://www.ica.se/erbjudanden/ica-nara-sergels-torg-1004329/"];
 const retailers=['Inet','Webhallen','MacRent','ICA Sjöstaden','ICA Baronen','ICA Sergels Torg'];
 const groceries={butter:['Arla butter · Smör','500 g',0.5,'kg'],cream:['Arla whipping cream · Vispgrädde','2 × 5 dl · Max 1 bundle per household',1,'L'],shrimp:['ICA shrimp · Stora räkor i lake','2 × 170 g · drained weight',0.34,'kg']};
@@ -92,28 +35,87 @@ function insight(key){
  const leaders=a.filter(x=>x.p===a[0].p),gap=a.at(-1).p-a[0].p;
  return a.length===1?'Only one listing verified.':gap===0?'Same price at all '+a.length+' locations checked.':leaders.map(x=>x.name).join(' & ')+' · '+kr(gap)+' below the listed price at '+a.at(-1).name+'.'
 }
-function comparison(key){
- const [name,pack,size,unit]=groups[key],a=quotes(key);
- return '<article class="deal"><small>'+(size?'FOOD · STOCKHOLM':'ELECTRONICS · EXACT MODEL')+'</small><h3>'+name+'</h3><div>'+pack+'</div>'+a.map(x=>'<div class="row"><a href="'+destinations[x.i]+'" target="_blank" rel="noopener">'+x.name+' ↗</a><b>'+kr(x.p)+(x.manual?'<br><small>Listing · 27 Dec</small>':'<br><small>Auto</small>')+(size?'<br><small>'+kr(x.p/size)+'/'+unit+'</small>':'')+'</b></div>').join('')+'<p class="save">'+insight(key)+'</p><div class="note">'+(a.some(x=>!x.manual)?marketTime+' · ':'')+'Listing prices may have changed. '+(size?'Weekly listing. Confirm dates and terms in store.':'Check collection stock and delivery cost.')+'</div><button class="ask" onclick="guideMarket(\''+key+'\')">Ask Pip</button></article>'
+function externalSearch(){
+ const x=items.find(a=>a.id===focusId);if(!x)return;
+ const d=$('where').value;
+ const q=({'44-5359':'"ID3801A" airfryer svart','39-3135':'"Kodak Pixpro X55" svart','44-9427':'Philips Sonicare 4100 svart','44-9857':'Oral-B iO 2 grön','36-9355-1':'Northlight sminkspegel 45x60 svart'})[x.id];
+ window.open('https://www.google.se/search?q='+encodeURIComponent((d?'site:'+d+' ':'')+q+' pris Sverige'),'_blank','noopener')
 }
-function guideMarket(key){
- const a=quotes(key);if(!a.length)return;
- say(groups[key][0]+' · '+groups[key][1]+'. '+kr(a[0].p)+'. '+insight(key));
- $('guide').scrollIntoView({block:'center'})
+function speakPip(){
+ if(typeof speechSynthesis==='undefined'||typeof SpeechSynthesisUtterance==='undefined'){$('listen').textContent='Audio unavailable';return}
+ if(speechSynthesis.speaking){speechSynthesis.cancel();$('guide').classList.remove('talking');return}
+ let u=new SpeechSynthesisUtterance($('reply').textContent.replace(/ kr\b/g,' kronor').replace(/\u00a0/g,''));
+ u.lang='en-GB';u.onstart=()=>$('guide').classList.add('talking');u.onend=u.onerror=()=>$('guide').classList.remove('talking');speechSynthesis.speak(u)
 }
+const pipArt=`<svg viewBox="0 0 100 102" width="79" aria-hidden="true">
+<defs><linearGradient id="mint" x2="0.4" y2="1"><stop stop-color="#bfffdc"/><stop offset="1" stop-color="#14ba8a"/></linearGradient></defs>
+<ellipse cx="50" cy="94" rx="23" ry="4" fill="#115849" opacity=".12"/>
+<path d="M37 33Q31 12 20 12M62 33Q69 12 79 12" stroke="#085b49" stroke-width="4" fill="none"/>
+<g fill="#ffce54" stroke="#075744" stroke-width="2"><circle cx="20" cy="12" r="6"/><circle cx="79" cy="12" r="6"/></g>
+<path d="M40 69Q-3 43 7 74Q16 90 40 77M60 69Q103 43 93 74Q84 90 60 77" fill="#fff" stroke="#69cdb1" stroke-width="2"/>
+<ellipse cx="50" cy="74" rx="18" ry="16" fill="#ffe563" stroke="#085b49" stroke-width="3"/>
+<rect x="13" y="22" width="74" height="49" rx="23" fill="url(#mint)" stroke="#075744" stroke-width="3"/>
+<rect x="20" y="30" width="60" height="35" rx="17" fill="#062f30"/>
+<g id="eyes" fill="#baffcc"><ellipse cx="36" cy="46" rx="5" ry="7"/><ellipse cx="64" cy="46" rx="5" ry="7"/></g>
+<path id="mouth" d="M45 55Q50 60 55 55" stroke="white" fill="none" stroke-width="3" stroke-linecap="round"/></svg>`;
+const paths={All:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',Electronics:'M3 4h18v13H3zM12 17v4M8 21h8',Food:'M2 9h20l-3 11H5zM6 9l4-6M18 9l-4-6M10 13v3M14 13v3',Home:'M2 11L12 3l10 8M5 10v11h5v-7h4v7h5V10',Saved:'M12 21S1 14 2 8a5.4 5.4 0 0 1 10-2 5.4 5.4 0 0 1 10 2c1 6-10 13-10 13Z',Radar:'M12 12L21 3M17 4a9.5 9.5 0 1 0 3 3M13 7a5 5 0 1 0 4 4',Stores:'M4 12v9h16v-9M2 9l3-6h14l3 6q-2 5-5 1-3 4-5 0-3 4-5 0-3 4-5-1ZM10 21v-6h4v6',Blocket:'M3 3h9l10 10-9 9L3 12zM8 8h.1',search:'M20 20l-5-5M10 3a7 7 0 1 0 .1 0Z',refresh:'M20 10a8 8 0 1 0 0 5M20 4v6h-6'};
+function icon(k,fill=false){return '<svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="'+(fill?'currentColor':'none')+'" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'}
+$('brand').innerHTML=icon('Radar')+' Deal <em>Beacon</em>';$('glass').innerHTML=icon('search');$('refresh').innerHTML=icon('refresh');$('pip').innerHTML=pipArt.replace('width="79"','width="36"');
+const ids=[...catalog.map(x=>x[0]),'apple','butter','cream','shrimp'],names=['Airfryer XL 5.8 L','Northlight mirror','Kodak Pixpro X55','Sonicare 4100','Oral-B iO 2','Apple USB-C 20 W','Arla butter','Arla cream','ICA shrimp'];
+let focusId='',page='Radar',depth=0,all=[];
+function art(id,big=''){const i=ids.indexOf(id);return '<span class="art '+big+'" role="img" aria-label="'+names[i]+' illustration" style="background-position:'+i%3*50+'% '+Math.floor(i/3)*50+'%"></span>'}
+function build(){
+all=items.map(x=>({...x,stores:[{name:'Clas Ohlson',p:x.price,url:base+x.id,manual:!x.verified_at}]}));
+for(const [id,[name,pack,size,unit]] of Object.entries(groups)){
+ const stores=quotes(id).map(v=>({...v,url:destinations[v.i]}));if(stores.length)all.push({id,name,pack,size,unit,cat:id==='apple'?'Electronics':'Food',price:stores[0].p,stores})}
+all.forEach(x=>x.short=names[ids.indexOf(x.id)]);
+picks=picks.filter(id=>get(id))
+}
+const get=id=>all.find(x=>x.id===id);
+function action(fn,id){return fn+"('"+id+"')"}
+function heart(x){return '<button class="heart" aria-label="Save '+x.short+'" aria-pressed="'+saved.includes(x.id)+'" onclick="'+action('save',x.id)+'">'+icon('Saved',saved.includes(x.id))+'</button>'}
+function pick(x){return '<button class="pick" onclick="'+action('choose',x.id)+'">'+(picks.includes(x.id)?'✓ Selected':'+ Compare')+'</button>'}
+function tile(x){return '<article class="tile '+(picks.includes(x.id)?'chosen':'')+'"><button class="product" onclick="'+action('openView',x.id)+'">'+art(x.id)+'<span class="badge">'+(x.old?'−'+pct(x)+'%':x.stores.length+' stores')+'</span><strong>'+x.short+'</strong><small>'+(x.old?'Clas Ohlson':x.size?x.pack.split(' ·')[0]:'Compare prices')+'</small><span class="money">'+kr(x.price)+'</span> '+(x.old?'<s>'+kr(x.old)+'</s>':'')+'</button>'+heart(x)+pick(x)+'</article>'}
+function save(id){saved=saved.includes(id)?saved.filter(v=>v!==id):saved.concat(id);try{localStorage.beacon=JSON.stringify(saved)}catch{}draw()}
+function choose(id){if(picks.includes(id))picks=picks.filter(v=>v!==id);else if(picks.length===2)return openView('pair');else picks.push(id);draw()}
+function home(t){page=t;cat='All';$('search').value='';draw();scrollTo(0,0)}
 function draw(){
- $('which').innerHTML=items.map(x=>'<option value="'+x.id+'">'+x.name+'</option>').join('');
- if(items.some(a=>a.id===focusId))$('which').value=focusId;
-
-$('cats').innerHTML=['All','Food','Electronics','Home'].map(c=>'<button class="'+(c===cat?'on':'')+'" onclick="cat=this.textContent;draw()">'+c+'</button>').join('');
-const q=$('search').value.toLowerCase().trim(),keys=Object.keys(groups).filter(k=>(cat==='All'||cat===(k==='apple'?'Electronics':'Food'))&&quotes(k).length&&[...groups[k],...quotes(k).map(x=>x.name),k==='apple'?'electronics':'food'].join(' ').toLowerCase().includes(q)), rows=items.filter(x=>(cat==='All'||cat===x.cat)&&('clas ohlson '+x.id+' '+x.name.toLowerCase()).includes(q));
-rows.sort((a,b)=>$('sort').value==='low'?a.price-b.price:$('sort').value==='save'?diff(b)-diff(a):pct(b)-pct(a));
-$('count').textContent=(rows.length+keys.length)+' products'+(rows.length?' · Up to '+Math.max(...rows.map(pct))+'% off':'');
-$('deals').innerHTML=keys.map(comparison).join('')+(rows.length?'<h2>Clas Ohlson price drops</h2>':'')+rows.map(card).join('')||(items.length?'<p>No matches. <button class="pick" onclick="resetAll()">Clear filters</button></p>':'<p>No current offers verified. <a href="https://www.clasohlson.com/se/c/product/onSale">Check retailer sale ↗</a></p>');
-$('list').innerHTML=items.filter(x=>saved.includes(x.id)).map(card).join('')||'<p>Tap Save on a current offer to keep it here.</p>';
-let selected=items.filter(x=>picks.includes(x.id));picks=selected.map(x=>x.id);
-$('summary').innerHTML=picks.length?'<b>'+(picks.length===1?'Select one more product':'Product comparison')+'</b>'+selected.map(x=>'<p>'+x.name+'<br><b>'+kr(x.price)+'</b> · Save '+kr(diff(x))+'</p>').join('')+'<button class="pick" onclick="picks=[];draw()">Clear comparison</button>':'';
+ build();const q=$('search').value.toLowerCase().trim();
+ const list=all.filter(x=>(page!=='Saved'||saved.includes(x.id))&&(cat==='All'||cat===x.cat)&&[x.name,x.short,x.pack,x.id,x.id==='44-5359'?'ID3801A':'',...x.stores.map(s=>s.name)].join(' ').toLowerCase().includes(q));
+ list.sort((a,b)=>$('sort').value==='low'?a.price-b.price:$('sort').value==='save'?(b.old?diff(b):0)-(a.old?diff(a):0):(b.old?pct(b):0)-(a.old?pct(a):0));
+ const x=get('44-5359');
+ $('featured').innerHTML=x&&!q&&cat==='All'&&page==='Radar'?'<button class="hero" onclick="'+action('openView',x.id)+'">'+art(x.id)+'<small>CLAS OHLSON · −'+pct(x)+'%</small><strong>Airfryer XL</strong><b>'+kr(x.price)+'</b> <s>'+kr(x.old)+'</s><span>View deal →</span></button>':'';
+ $('cats').innerHTML=['All','Electronics','Food','Home'].map(k=>'<button class="'+(cat===k?'on':'')+'" onclick="cat=this.textContent;draw()"><span class="circle">'+icon(k)+'</span>'+k+'</button>').join('');
+ $('heading').textContent=page==='Saved'?'Saved':q?'Results':cat==='All'?'Price Drop Radar':cat;
+ $('deals').innerHTML=list.map(tile).join('')||'<p class="empty">'+(page==='Saved'?'Tap a heart to save a product.':'No matches. Try another search.')+'</p>';
+ $('nav').innerHTML=['Radar','Stores','Blocket','Saved'].map(k=>'<button class="'+(page===k?'on':'')+'" onclick="'+action(k==='Radar'||k==='Saved'?'home':'openView',k)+'">'+icon(k)+k+'</button>').join('');
+ $('bar').innerHTML=picks.length?'<button onclick="picks=[];draw()">× Clear</button>'+(picks.length===2?'<button class="action" onclick="'+action('openView','pair')+'">Compare 2 →</button>':'Choose one more'):'';
+ if(depth)render(history.state.view)
 }
+function openView(view){history.pushState({view,depth:++depth},'','#'+view);render(view);$('detail').scrollTop=0}
+function closeAll(){if(depth)history.go(-depth)}
+$('detail').oncancel=e=>{e.preventDefault();history.back()};
+window.onpopstate=e=>{depth=e.state?.depth||0;if(window.speechSynthesis)speechSynthesis.cancel();if(depth)render(e.state.view);else $('detail').close()};
+function links(x){return x.stores.map(s=>'<a class="line" href="'+s.url+'" target="_blank" rel="noopener"><span>'+s.name+' ↗<small>'+(s.manual?'Listing · 27 Dec':x.old?'Automatic check':'Auto')+'</small></span><b>'+kr(s.p)+(x.size?'<small>'+kr(s.p/x.size)+'/'+x.unit+'</small>':'')+'</b></a>').join('')}
+function info(x){return x.old?'Save '+kr(diff(x))+' against the previous Clas Ohlson price. No second verified price for this exact item.':insight(x.id)}
+function say(msg){if($('reply'))$('reply').textContent=msg}
+function guide(msg){return '<div class="panel" id="guide"><div class="row">'+pipArt+'<b>Pip · Deal guide</b><button onclick="speakPip()" id="listen">Listen</button></div><p id="reply">'+msg+'</p></div>'}
+function visit(store){page='Radar';cat='All';$('search').value=store;closeAll();setTimeout(()=>{draw();scrollTo(0,0)},150)}
+function render(view){
+ const d=$('detail');let title='Store prices',body='';
+ if(view==='Stores'){title='Stores';body=['Clas Ohlson',...retailers].map(k=>'<button class="line" onclick="'+action('visit',k)+'">'+k+'<b>→</b></button>').join('')}
+ else if(view==='Blocket'){title='Blocket';body='<p>Second-hand alerts aren’t connected yet.</p><a class="line" href="https://www.blocket.se/">Browse Blocket ↗</a>'}
+ else if(view==='pip'){title='Ask Pip';let x=items.slice().sort((a,b)=>diff(b)-diff(a))[0];body=guide(x?'My biggest Clas Ohlson find is the '+x.short+'! Save '+kr(diff(x))+' against the previous price.':'Tap a product to see store prices.')+(x?'<button class="line" onclick="'+action('openView',x.id)+'">'+x.short+' →</button>':'')}
+ else if(view==='pair'){title='Compare products';body='<div class="grid">'+picks.map(get).filter(Boolean).map(x=>'<div class="side"><button onclick="'+action('openView',x.id)+'">'+art(x.id)+'<h2>'+x.short+'</h2></button><div class="money">'+kr(x.price)+'</div><small>'+(x.pack||x.id)+'</small>'+links(x)+'</div>').join('')+'</div><p class="note">Listed prices before delivery. Tap a product for details and dates.</p>'}
+ else{
+ const x=get(view);focusId=view;
+ if(!x)body='Offer unavailable.';
+ else body=art(x.id,'big')+'<center><small>Product illustration</small></center><h1>'+x.name+'</h1><p class="muted">'+(x.pack||'Art. '+x.id+' · Through '+x.expires)+'</p><div class="row"><b class="money">'+kr(x.price)+(x.old?' <s>'+kr(x.old)+'</s>':'')+'</b><button class="pill" onclick="'+action('save',x.id)+'">'+(saved.includes(x.id)?'♥ Saved':'♡ Save')+'</button></div>'+links(x)+'<div class="note">'+(x.old?$('status').textContent:marketTime)+' · Confirm availability and final price at checkout.</div>'+guide(info(x))+'<button class="action" onclick="selectDetail()">'+(picks.includes(view)?'Remove from comparison':picks.length===2?'View comparison':'Compare with another product')+'</button>'+(x.old?'<details><summary style="padding:18px 0">Search other stores</summary><select id="where"><option>elgiganten.se</option><option>power.se</option><option>netonnet.se</option><option>elon.se</option><option>kjell.com</option><option>webhallen.com</option><option>inet.se</option><option>komplett.se</option><option>dustinhome.se</option><option>proshop.se</option><option>computersalg.se</option><option>coolshop.se</option><option>teknikmagasinet.se</option><option>teknikproffset.se</option><option>cdon.se</option><option>amazon.se</option><option>jula.se</option><option>biltema.se</option><option>rusta.com</option><option>bagarenochkocken.se</option><option>cervera.se</option><option>tretti.se</option><option>whiteaway.se</option><option>hemmy.se</option><option>bygghemma.se</option><option>bauhaus.se</option><option>coop.se</option><option>ica.se</option><option>rajala.se</option><option>scandinavianphoto.se</option><option>cyberphoto.se</option><option>fotokungen.com</option><option>kameradoktorn.se</option><option>fotomax.se</option><option>kitchentime.se</option><option>nordicnest.se</option><option>pricerunner.se</option><option>prisjakt.nu</option></select><button class="pill" onclick="externalSearch()">Search ↗</button></details>':'')
+ }
+ $('title').textContent=title;$('body').innerHTML=body;if(!d.open)d.showModal()
+}
+function selectDetail(){if(!picks.includes(focusId)&&picks.length===2)return openView('pair');choose(focusId);if(picks.length===2)openView('pair');else closeAll()}
+if(history.state?.depth)history.replaceState(null,'',location.pathname);
 async function refresh(){
 const version=++seq;
 for(const url of ['https://raw.githubusercontent.com/musem-stack/deal-beacon/main/data/deals.json','data/deals.json']){
