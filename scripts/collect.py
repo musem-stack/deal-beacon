@@ -40,6 +40,40 @@ def parse(page, sku):
     if not end: raise ValueError('No offer end')
     return old,current,end[1]
 
+shops=["https://www.inet.se/produkt/6203339/apple-20w-usb-c-stromadapter","https://www.webhallen.com/se/product/383100","https://www.macrent.se/produkter/tillbehor/kablar-och-adaptrar/ipad-laddare-och-kablar/apple-20-w-usb-c-stromadapter-md3j4zm-a-mr15407/","https://www.ica.se/erbjudanden/ica-supermarket-sjostaden-1003754/?action=details&id=5004235537","https://www.ica.se/erbjudanden/ica-supermarket-baronen-stockholm-1004155/?action=details&id=5004235537","https://www.ica.se/erbjudanden/ica-nara-sergels-torg-1004329/"]
+
+def compare(i,page):
+    v=Visible()
+    v.feed(page)
+    s=' '.join(' '.join(v.parts).split())
+    if i<3:
+        if 'MD3J4ZM/A' not in s: return {}
+        pattern=[r'Köpinformation\s*[* ]*(?<![\d,:.])(\d+) kr',r'(?<![\d,:.])(\d+) kr Lägg i varukorg Frakt från',r'Köp \d+ kr (?<![\d,:.])(\d+) kr'][i]
+        m=re.search(pattern,s)
+        if m and 50<int(m[1])<1000: return {'apple':int(m[1])}
+        return {}
+    out={}
+    for key,pattern in [
+        ('butter',r'\bSmör Arla\. 500 g\. Jmfpris [^*]{1,105}?Ord\.pris [\d:., -]+kr\..{0,85}?(?<![\d,:.])(\d+) kr/st'),
+        ('cream',r'Vispgrädde Arla\. 5 dl\. Max 1 köp/hushåll\. Jmfpris .{1,100}?Ord\.pris [\d:., -]+kr\..{0,85}?2 för (?<![\d,:.])(\d+) kr'),
+        ('shrimp',r'Stora räkor i lake ICA\. 170 g\. Jmfpris .{1,90}?Ord\.pris [\d:., -]+kr\..{0,85}?2 för (?<![\d,:.])(\d+) kr')]:
+        m=re.search(pattern,s)
+        if m and 0<int(m[1])<400: out[key]=int(m[1])
+    return out
+
+def comparisons():
+    result=[]
+    for i,url in enumerate(shops):
+        time.sleep(1)
+        try:
+            prices=compare(i,fetch(url))
+            print('Source',i,prices)
+            result.append(prices)
+        except Exception as exc:
+            print('Source',i,exc)
+            result.append({})
+    return result
+
 def main():
     now = datetime.datetime.now(ZoneInfo('Europe/Stockholm'))
     out = []
@@ -52,9 +86,10 @@ def main():
                             price=current,old=old,expires=end,verified_at=now.isoformat()))
         except Exception as exc:
             print(sku,exc)
-    if not out: raise SystemExit('No verified pairs. Previous file retained.')
+    market=comparisons()
+    if not out and not any(market): raise SystemExit('No prices verified')
     Path('data').mkdir(exist_ok=True)
-    Path('data/deals.json').write_text(json.dumps(dict(checked_at=now.isoformat(),deals=out),indent=2)+'\n')
+    Path('data/deals.json').write_text(json.dumps(dict(checked_at=now.isoformat(),deals=out,market=market),indent=2)+'\n')
     print('Verified:',len(out))
 
 if __name__ == '__main__': main()
