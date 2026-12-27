@@ -46,9 +46,24 @@ def compare(i,page):
     v=Visible()
     v.feed(page)
     s=' '.join(' '.join(v.parts).split())
+    if i==1:
+        for raw in re.findall(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',page,re.I|re.S):
+            try:
+                obj=json.loads(html.unescape(raw))
+            except ValueError:
+                continue
+            nodes=obj if isinstance(obj,list) else obj.get('@graph',[obj]) if isinstance(obj,dict) else []
+            for item in nodes:
+                if not isinstance(item,dict) or item.get('@type')!='Product': continue
+                if item.get('mpn')!='MD3J4ZM/A' and str(item.get('gtin13','')).lstrip('0')!='195950084658': continue
+                offer=item.get('offers')
+                if not isinstance(offer,dict) or offer.get('priceCurrency')!='SEK': continue
+                if 'OutOfStock' in str(offer.get('availability')): continue
+                price=float(offer.get('price',0))
+                if 50<price<1000: return {'apple':price}
     if i<3:
         if 'MD3J4ZM/A' not in s: return {}
-        pattern=[r'Köpinformation\s*[* ]*(?<![\d,:.])(\d+) kr',r'(?<![\d,:.])(\d+) kr Lägg i varukorg Frakt från',r'Köp \d+ kr (?<![\d,:.])(\d+) kr'][i]
+        pattern=[r'Köpinformation\s*[* ]*(?<![\d,:.])(\d+) kr',r'(?<![\d,:.])(\d+) kr\s+Lägg i varukorg',r'Köp \d+ kr (?<![\d,:.])(\d+) kr'][i]
         m=re.search(pattern,s)
         if m and 50<int(m[1])<1000: return {'apple':int(m[1])}
         return {}
@@ -64,6 +79,9 @@ def compare(i,page):
 def comparisons():
     result=[]
     for i,url in enumerate(shops):
+        if i==0:  # Inet declined automated access
+            result.append({})
+            continue
         time.sleep(1)
         try:
             prices=compare(i,fetch(url))
